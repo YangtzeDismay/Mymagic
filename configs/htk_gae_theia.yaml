@@ -1,0 +1,53 @@
+# HTK-GAE配置文件 - 专门用于Theia数据集
+dataset: theia
+use_htk_gae: true
+mask_view: 3
+mask_pre_generation: true
+subgraph_regularization: true
+
+
+# 掩码策略选择 - 论文第3.2节和第3.3节的两种实现方式
+use_independent_masking: false  # true=独立掩码生成策略, false=基于锚点视角的掩码策略
+
+# 掩码策略参数
+mask_rate: 0.5
+global_mask_weight: 0.2
+local_mask_weight: 0.5
+element_mask_weight: 0.3
+
+# 子图正则化参数
+subgraph_temperature: 1.0
+subgraph_lambda: 0.1
+subgraph_sampling_strategy: "mask"  # 采样策略：'mask'（仅掩码顶点）、'unmasked'（仅非掩码顶点）、'mixed'（混合采样）
+
+# 模型参数 - 实体级检测设置（与训练时保持一致）
+num_hidden: 64
+num_layers: 3
+n_heads: 4
+max_epoch: 50
+lr: 0.001
+weight_decay: 0.0001
+
+# 训练参数
+batch_size: 32
+dropout: 0.1
+activation: "prelu"
+residual: true
+norm: "layernorm"
+
+# HTK-GAE特定参数
+mask_cache_size: 50  # 从100减少到50，正好满足50个epoch的需求
+mask_cache_dir: "./mask_cache/theia"
+
+# 数据集参数 - 这些值会被动态计算覆盖
+# n_dim: 动态计算（从metadata中获取）
+# e_dim: 动态计算（从metadata中获取）
+alpha_l: 3
+
+# 设备参数
+device: 5
+seed: 42 
+
+# 评估增强开关（仅对theia先行启用）
+# 启用“类型级分母”：按节点类型使用各自的训练均值作为分母，默认false
+use_type_denominator: True
